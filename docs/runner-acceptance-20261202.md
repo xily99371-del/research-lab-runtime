@@ -28,4 +28,21 @@
 
 每次在指定快照的独立副本上运行相同的十个固定用例。各副本均为单 vCPU、无公开端口、禁止外连且关闭持久化。两种算法参考各验证三个输入。ROS 2 检查 Topic 发现与消息、Service 请求响应、TF 变换与四元数、Action 目标与结果。四个反向用例分别检查 Python 错答、Python 报错、C++ 编译错误和错误的 Service 运算。比较固定输入的行为、阶段、退出码与各子项结论，保留耗时作为观测值。[回归套件](../scripts/runner-regression.mjs)
 
+| 固定用例 | 旧环境、灾备、独立重建的实测结果 |
+| --- | --- |
+| Python、C++17 | 各 3/3 |
+| ROS Topic、Service、TF、Action | 依次为 5/5、5/5、4/4、4/4 |
+| Python 错答与运行错误、C++ 编译错误 | 错答被判错，两种报错的学生进程退出码均为 1 |
+| 错误 ROS Service | 2/5，总判定失败 |
+
+三个环境均为 10/10。旧环境与重建、灾备与重建分别运行比较命令，均为零项差异。[旧环境报告](../runner/evidence/old.json) · [灾备报告](../runner/evidence/retained.json) · [重建报告](../runner/evidence/rebuilt.json)
+
+将 GitHub 提交 `ac36a46` 检出到独立构建环境后执行 `node runner/rebuild.mjs --verify-only`。第二台干净 VM 完全依靠仓库和公开依赖完成制备，断网后重读的 601 项包清单和三个受信文件摘要均与首次候选相同；工作目录为空。平台确认该核验实例已停止。[干净重建的机器记录](../runner/evidence/clean-rebuild.json) · [制备命令](../runner/README.md)
+
+## 生产切换与回退
+
+2026-12-02 22:15 北京时间，生产域名已指向 READY 部署 `dpl_4vQhUPd1dU3hTSb9HcooPqARwvtN`。应用仍是 4.2.0、`eb07cc3`、100 个题目。Production 使用新的独立重建快照。Preview 与 Development 仍使用原绑定。线上固定维护检查从正式域名发起后返回 HTTP 200 和两次 5；平台会话记录同时确认它使用新的快照、拒绝外连、无公开路由，随后已停止。部署后的 `/api/config`、`/release.json` 与两数之和公开样例也已复核。[生产证据](../runner/evidence/production-cutover.json)
+
+如果需要立即回退，Vercel 的上一可用生产部署为 `dpl_AnzsLMd7Wpcmh1tunwkvten23jSv`，该部署固定指向原快照。先确认原快照仍可启动，再恢复该部署，并同步恢复 **Production** 的 `SANDBOX_SNAPSHOT_ID` 供后续构建使用。原快照若已过期，将 Production 绑定至已验证的永久灾备 `snap_McgjW8XKAQLZQjnU8AP0ezm0J3uw`，从相同的应用提交创建新部署。切换后复核正式域名、固定运行时检查和实际会话的源快照。[Vercel 即时回退](https://vercel.com/docs/instant-rollback) · [环境变量生效时机](https://vercel.com/docs/environment-variables/managing-environment-variables)
+
 本次运行器验收没有使用真实账户、生产成绩或数据库迁移。4.2 生产提交 `eb07cc3` 中，`evaluate.js` 对 ROS 的空算法用例列表提前返回 HTTP 400。隔离实例中的 ROS 通信验收与网站登录后的完整交卷验收应分别记录。[4.2 提交入口](https://github.com/xily99371-del/research-lab-runtime/blob/eb07cc39f50b108d55758dc103fca6ee312bb344/web/api/evaluate.js)

@@ -48,6 +48,8 @@ These are real runtime tests, not AI judgments. They test the supervisor directl
 
 ## Maintenance
 
+For current runner builds, tested snapshot IDs and rollback steps, see the [December 2 runner handover](runner-acceptance-20261202.md). The settings below describe the November release.
+
 The configured runtime snapshot is snap_loj53Hw2YPGwP3kVFvEPMRAiPtli and its recorded expiration is 2026-12-11. Refresh/replace the base snapshot before expiry, update SANDBOX_SNAPSHOT_ID, then redeploy and rerun acceptance checks. Never snapshot a test controller containing account sessions, browser cookies or secrets.
 
 Git-based Vercel deployment hit a provider rate limit during this release. The working deployment uses authenticated, hash-verified private source transfer from the existing Railway service during both install and build, with required-file checks. Keep this explicit until direct Git deployment is verified. Railway itself remains connected to this private repository.
