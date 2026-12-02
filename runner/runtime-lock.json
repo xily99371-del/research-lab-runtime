@@ -1,0 +1,33 @@
+{
+  "outerImage": "vercel/sandbox/ubuntu@sha256:7403540b3c253b313c8182b9c8b81f7b63a8f48f2a6d296e9b95e2a8878b4b68",
+  "platform": "linux/amd64",
+  "outerUbuntuSnapshot": "20261202T000000Z",
+  "outerPythonPackages": ["python3=3.14.3-0ubuntu2", "python3.14=3.14.4-1ubuntu0.2"],
+  "rosImage": "docker.io/library/ros@sha256:3f3a309d342b0f8a9212d195a416d5c50deb1716edc8bdfe5e134bcaa38d708c",
+  "rosExportSha256": "9be68ce30a7dc67e042c6f28d0446838f5209c01cc1ea6dfcce6ed256260c324",
+  "projectFiles": {
+    "rl-supervisor.py": "1d9be8c51feb3dd3f00d0b31c7277092e8d9133cbcf0daa28747990a78079e34",
+    "trusted/ros_probe.py": "7077f1f2b09a20902cc0180b9b9f957d091b0d7d60912e7824ccd25c46bba9b0",
+    "trusted/dds.xml": "b8f1293897b52e550c83eb0bb5740edf629b77df52f1df0e5b4c82d47366e64e",
+    "legacy-packages.lock": "9337df2e62d64d869d214b1fdb3ecc4b5738b5543167761555c9170afc076be9",
+    "candidate-packages.lock": "c1aef3281979f2a749ff11a542cf385a8d804a3c1fe72559438d2b19c67ff404"
+  },
+  "crane": {
+    "url": "https://github.com/google/go-containerregistry/releases/download/v0.20.6/go-containerregistry_Linux_x86_64.tar.gz",
+    "sha256": "c1d593d01551f2c9a3df5ca0a0be4385a839bd9b86d4a76e18d7b17d16559127"
+  },
+  "packages": [
+    {
+      "name": "nlohmann-json3-dev",
+      "version": "3.11.3-1",
+      "url": "https://archive.ubuntu.com/ubuntu/pool/universe/n/nlohmann-json3/nlohmann-json3-dev_3.11.3-1_all.deb",
+      "sha256": "85e4e95dc4bdc6034d593e1933ee88e085319fee36cae83c178e8ddc1a66e8fd"
+    },
+    {
+      "name": "ros-jazzy-example-interfaces",
+      "version": "0.12.1-1noble.20261105.053151",
+      "url": "https://repo.ros2.org/ubuntu/main/pool/main/r/ros-jazzy-example-interfaces/ros-jazzy-example-interfaces_0.12.1-1noble.20261105.053151_amd64.deb",
+      "sha256": "31ec557ea42de12e8374d7a4bc0d003a2c1cdbb6492fd296d5d14fe2efd27a9b"
+    }
+  ]
+}
