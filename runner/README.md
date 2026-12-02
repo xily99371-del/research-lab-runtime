@@ -26,7 +26,7 @@ node runner/rebuild.mjs --snapshot
 ```
 
 1. 外层从固定 digest 的 Vercel Ubuntu amd64 镜像启动。裸镜像带有 CA、APT 和 `chroot`。控制器从指定 UTC 日期的 Ubuntu 签名快照安装 Python，直接锁定 `python3` 与 `python3.14` 的包版本。[构建锁](./runtime-lock.json) · [Ubuntu Snapshot Service](https://snapshot.ubuntu.com/)
-2. 外层 Python 校验固定版本 crane 的发行文件，在临时目录运行 `crane export`，从 Docker 官方 ROS 仓库的 amd64 manifest digest 得到合并后的文件系统。导出 tar 还须通过独立 SHA-256 核对。制备机无需 Docker daemon。已有同一份归档时，可在新 VM 上传本目录的输入并运行 `python3 prepare.py --archive /tmp/ros-rootfs.tar`。[ROS 官方镜像元数据](https://github.com/docker-library/repo-info/blob/master/repos/ros/remote/jazzy-ros-base-noble.md) · [crane export](https://github.com/google/go-containerregistry/blob/v0.20.6/cmd/crane/doc/crane_export.md)
+2. 外层 Python 校验固定版本 crane 的发行文件，在临时目录运行 `crane export`，从 Docker 官方 ROS 仓库的 amd64 manifest digest 得到合并后的文件系统。导出 tar 还须通过独立 SHA-256 核对。制备机无需 Docker daemon。已有同一份归档时，先在新的外层 VM 安装所锁定的 Python，将本目录的构建输入上传到同一目录。进入该目录后，以 root 执行 `python3 prepare.py --archive /tmp/ros-rootfs.tar`。[ROS 官方镜像元数据](https://github.com/docker-library/repo-info/blob/master/repos/ros/remote/jazzy-ros-base-noble.md) · [crane export](https://github.com/google/go-containerregistry/blob/v0.20.6/cmd/crane/doc/crane_export.md)
 3. 制备脚本在候选根目录内解包映像，安装仓库中带摘要的两个 .deb，放置可信源码与 DDS 配置，创建所需的设备节点，以及 `root:root` 的 `/work`、`/trusted` 和 `nobody:nogroup` 的 `/tmp/learner`。外层空目录 `/vercel/sandbox` 供 SDK 写入单次请求。之后逐项核对 601 条已装包记录，并检查编译器和 ROS Python 接口。[制备实现](./prepare.py) · [候选包清单](./candidate-packages.lock)
 4. 控制器关闭构建出网，再核验一次候选机；构建阶段的解包文件、下载工具、上传物和 APT 暂存目录会在完成时清除。评分函数仍为每次正式评测申请独立、禁网、无公开端口的整机环境。[制备控制器](./rebuild.mjs)
 

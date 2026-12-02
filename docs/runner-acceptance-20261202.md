@@ -22,7 +22,7 @@
 | 原环境灾备 | `snap_McgjW8XKAQLZQjnU8AP0ezm0J3uw` | 上一行的直接子快照。创建时未在源副本中执行任何提交。状态为 `created`，无到期时间。 |
 | 独立重建 | `snap_Bi7YFRW4o3KfC2xIJGXDuNQFAuSy` | 从官方外层镜像启动，安装固定 ROS 文件系统和经验证的依赖。状态为 `created`，无到期时间，无旧快照父节点。 |
 
-捕获重建快照前，已核对 supervisor 和两份 ROS 文件的哈希，以及 `root:root` 所有权。内层 `/work`、`/tmp/learner` 及外层请求目录均为空，未留存学员代码、评测结果或制备下载物。平台回读该会话为 `stopped`，停止原因为 `snapshot`。Vercel 的永久保留快照仍会计入存储用量。[Vercel 快照保留说明](https://vercel.com/docs/sandbox/concepts/snapshots)
+捕获首次重建快照前，另用只读命令逐项核对 supervisor 和两份 ROS 文件的哈希，以及 `root:root` 所有权。内层 `/work`、`/tmp/learner` 及外层请求目录均为空，未留存学员代码、评测结果或制备下载物。平台回读该会话为 `stopped`，停止原因为 `snapshot`。Vercel 的永久保留快照仍会计入存储用量。[Vercel 快照保留说明](https://vercel.com/docs/sandbox/concepts/snapshots)
 
 ## 验收范围
 
