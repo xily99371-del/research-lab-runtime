@@ -63,7 +63,7 @@ export function referenceHot(id,d){
  default:throw new Error('Unknown Hot100 task '+id);
  }
 }
-function baseCases(id){const b={
+const baseCases={
 three_sum:[{nums:[-1,0,1,2,-1,-4]},{nums:[0,0,0,0]},{nums:[]}],
 longest_substring:[{text:'abcabcbb'},{text:'bbbbb'},{text:'pwwkew'}],
 product_except_self:[{nums:[1,2,3,4]},{nums:[-1,1,0,-3,3]}],
@@ -104,8 +104,18 @@ house_robber:[{nums:[1,2,3,1]},{nums:[2,7,9,3,1]}],
 unique_paths:[{m:3,n:7}],
 decode_ways:[{s:'226'},{s:'06'}],
 jump_game:[{nums:[2,3,1,1,4]},{nums:[3,2,1,0,4]},{nums:[0]},{nums:[0,1]}]
-};return b[id]||[];}
-export function suiteHot(id){const b=baseCases(id);if(!b.length)throw new Error('Missing Hot100 test cases '+id);return [...b.map((input,i)=>({input,public:i<2,expected:referenceHot(id,input)})),...Array.from({length:16},()=>{const input=randomHot(id);return {input,public:false,expected:referenceHot(id,input)};})];}
+};
+export function hotFixedInputs(id,limit){
+ const inputs=baseCases[id];
+ if(!Array.isArray(inputs))throw new Error('Missing Hot100 test cases '+id);
+ // Each suite previously received fresh input objects.
+ return structuredClone(inputs.slice(0,limit));
+}
+export function suiteHot(id){
+ const base=hotFixedInputs(id);
+ return [...base.map((input,i)=>({input,public:i<2,expected:referenceHot(id,input)})),
+ ...Array.from({length:16},()=>{const input=randomHot(id);return {input,public:false,expected:referenceHot(id,input)};})];
+}
 export function randomHot(id){
  const ints=(n,lo=-5,hi=10)=>Array.from({length:n},()=>ri(lo,hi));
  switch(id){

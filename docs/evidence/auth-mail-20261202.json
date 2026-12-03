@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-02",
+  "application": "Research Lab 4.3.0 local build",
+  "chrome": "158.0.8127.89",
+  "mailDelivery": "loopback SMTP with synthetic recipient",
+  "database": "isolated starter with six application migrations",
+  "deliveries": 2,
+  "signupUrlVerified": true,
+  "recoveryUrlVerified": true,
+  "freshBrowserContexts": true,
+  "newPasswordAccepted": true,
+  "oldPasswordRejected": true,
+  "temporaryStackCleanedOnExit": true
+}

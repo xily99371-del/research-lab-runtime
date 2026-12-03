@@ -1,0 +1,190 @@
+{
+  "date": "2026-12-02",
+  "release": "4.3.0",
+  "commit": null,
+  "chrome": "158.0.8127.89",
+  "scope": "full",
+  "execution": "Vercel Sandbox bridge",
+  "accountBackend": "isolated loopback GoTrue, PostgREST and PostgreSQL; two synthetic accounts",
+  "results": [
+    {
+      "fixture": "python",
+      "mode": "sample",
+      "status": "passed",
+      "passed": 2,
+      "total": 2
+    },
+    {
+      "fixture": "wrong",
+      "mode": "submit",
+      "status": "failed",
+      "passed": 6,
+      "total": 17
+    },
+    {
+      "fixture": "python",
+      "mode": "submit",
+      "status": "passed",
+      "passed": 17,
+      "total": 17
+    },
+    {
+      "fixture": "cpp",
+      "mode": "submit",
+      "status": "passed",
+      "passed": 15,
+      "total": 15
+    },
+    {
+      "fixture": "rotation",
+      "mode": "submit",
+      "status": "passed",
+      "passed": 17,
+      "total": 17
+    },
+    {
+      "fixture": "topic",
+      "mode": "submit",
+      "status": "passed",
+      "passed": 5,
+      "total": 5
+    },
+    {
+      "fixture": "service",
+      "mode": "submit",
+      "status": "passed",
+      "passed": 5,
+      "total": 5
+    },
+    {
+      "fixture": "action",
+      "mode": "submit",
+      "status": "passed",
+      "passed": 4,
+      "total": 4
+    },
+    {
+      "fixture": "tf",
+      "mode": "submit",
+      "status": "passed",
+      "passed": 4,
+      "total": 4
+    }
+  ],
+  "confirmedStops": 9,
+  "rejectedBeforeRun": true,
+  "storedReports": 8,
+  "newContextAndRefresh": true,
+  "crossAccountIsolation": true,
+  "supervisorRuns": [
+    {
+      "fixture": "action",
+      "task": "ros_action",
+      "inputCount": 0,
+      "stage": "ros_integration",
+      "launchExitCode": 0,
+      "networkPolicy": "deny-all",
+      "stopped": true,
+      "stopReason": "requested",
+      "verifiedPassed": 4,
+      "verifiedTotal": 4
+    },
+    {
+      "fixture": "cpp",
+      "task": "binary_search",
+      "inputCount": 15,
+      "stage": "run",
+      "launchExitCode": 0,
+      "networkPolicy": "deny-all",
+      "stopped": true,
+      "stopReason": "requested",
+      "verifiedPassed": null,
+      "verifiedTotal": null
+    },
+    {
+      "fixture": "python",
+      "task": "two_sum",
+      "inputCount": 2,
+      "stage": "run",
+      "launchExitCode": 0,
+      "networkPolicy": "deny-all",
+      "stopped": true,
+      "stopReason": "requested",
+      "verifiedPassed": null,
+      "verifiedTotal": null
+    },
+    {
+      "fixture": "python",
+      "task": "two_sum",
+      "inputCount": 17,
+      "stage": "run",
+      "launchExitCode": 0,
+      "networkPolicy": "deny-all",
+      "stopped": true,
+      "stopReason": "requested",
+      "verifiedPassed": null,
+      "verifiedTotal": null
+    },
+    {
+      "fixture": "rotation",
+      "task": "quaternion_rotate",
+      "inputCount": 17,
+      "stage": "run",
+      "launchExitCode": 0,
+      "networkPolicy": "deny-all",
+      "stopped": true,
+      "stopReason": "requested",
+      "verifiedPassed": null,
+      "verifiedTotal": null
+    },
+    {
+      "fixture": "service",
+      "task": "ros_service",
+      "inputCount": 0,
+      "stage": "ros_integration",
+      "launchExitCode": 0,
+      "networkPolicy": "deny-all",
+      "stopped": true,
+      "stopReason": "requested",
+      "verifiedPassed": 5,
+      "verifiedTotal": 5
+    },
+    {
+      "fixture": "tf",
+      "task": "ros_tf",
+      "inputCount": 0,
+      "stage": "ros_integration",
+      "launchExitCode": 0,
+      "networkPolicy": "deny-all",
+      "stopped": true,
+      "stopReason": "requested",
+      "verifiedPassed": 4,
+      "verifiedTotal": 4
+    },
+    {
+      "fixture": "topic",
+      "task": "ros_topic",
+      "inputCount": 0,
+      "stage": "ros_integration",
+      "launchExitCode": 0,
+      "networkPolicy": "deny-all",
+      "stopped": true,
+      "stopReason": "requested",
+      "verifiedPassed": 5,
+      "verifiedTotal": 5
+    },
+    {
+      "fixture": "wrong",
+      "task": "two_sum",
+      "inputCount": 17,
+      "stage": "run",
+      "launchExitCode": 0,
+      "networkPolicy": "deny-all",
+      "stopped": true,
+      "stopReason": "requested",
+      "verifiedPassed": null,
+      "verifiedTotal": null
+    }
+  ],
+  "candidateHandlerSha256": "bdd87de1da8d5c393db87b5224c11c949056356701df5edd68c7bf1af1d5a606"
+}

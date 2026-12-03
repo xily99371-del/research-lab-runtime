@@ -1,0 +1,374 @@
+{
+  "format": 1,
+  "suiteHash": "01318c06fb40b84289667c7271418c95cc11a5ac15a605e1099e2812af9809f5",
+  "isolation": {
+    "snapshotId": "snap_McgjW8XKAQLZQjnU8AP0ezm0J3uw",
+    "networkPolicy": "deny-all",
+    "persistent": false,
+    "vcpus": 1,
+    "publicPorts": 0,
+    "leaseMs": 600000
+  },
+  "results": [
+    {
+      "id": "python-reference",
+      "expected": "passed",
+      "observed": {
+        "status": "passed",
+        "outcomes": [
+          true,
+          true,
+          true
+        ],
+        "lines": 3
+      },
+      "evidence": {
+        "supervisorExitCode": 0,
+        "studentExitCode": 0,
+        "stage": "run",
+        "timedOut": false,
+        "studentElapsedMs": 671,
+        "diagnosticCharacters": 0,
+        "supervisorWallMs": 745
+      },
+      "ok": true
+    },
+    {
+      "id": "cpp17-reference",
+      "expected": "passed",
+      "observed": {
+        "status": "passed",
+        "outcomes": [
+          true,
+          true,
+          true
+        ],
+        "lines": 3
+      },
+      "evidence": {
+        "supervisorExitCode": 0,
+        "studentExitCode": 0,
+        "stage": "run",
+        "timedOut": false,
+        "studentElapsedMs": 5458,
+        "diagnosticCharacters": 0,
+        "supervisorWallMs": 5519
+      },
+      "ok": true
+    },
+    {
+      "id": "topic-reference",
+      "expected": "passed",
+      "observed": {
+        "status": "passed",
+        "outcomes": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "evidence": {
+        "supervisorExitCode": 0,
+        "studentExitCode": 0,
+        "stage": "ros_integration",
+        "timedOut": false,
+        "studentElapsedMs": 1688,
+        "diagnosticCharacters": 300,
+        "ros": {
+          "pass": true,
+          "passed": 5,
+          "total": 5,
+          "cases": [
+            {
+              "name": "DDS topic discovery",
+              "pass": true
+            },
+            {
+              "name": "String relay / robot [generated]",
+              "pass": true
+            },
+            {
+              "name": "String relay / aBc_123",
+              "pass": true
+            },
+            {
+              "name": "String relay / ROS 2: Hello",
+              "pass": true
+            },
+            {
+              "name": "String relay / 中文 abc",
+              "pass": true
+            }
+          ]
+        },
+        "supervisorWallMs": 1757
+      },
+      "ok": true
+    },
+    {
+      "id": "service-reference",
+      "expected": "passed",
+      "observed": {
+        "status": "passed",
+        "outcomes": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "evidence": {
+        "supervisorExitCode": 0,
+        "studentExitCode": 0,
+        "stage": "ros_integration",
+        "timedOut": false,
+        "studentElapsedMs": 1484,
+        "diagnosticCharacters": 300,
+        "ros": {
+          "pass": true,
+          "passed": 5,
+          "total": 5,
+          "cases": [
+            {
+              "name": "Service discovery",
+              "pass": true
+            },
+            {
+              "name": "AddTwoInts / signed integers",
+              "pass": true
+            },
+            {
+              "name": "AddTwoInts / signed integers",
+              "pass": true
+            },
+            {
+              "name": "AddTwoInts / signed integers",
+              "pass": true
+            },
+            {
+              "name": "AddTwoInts / signed integers",
+              "pass": true
+            }
+          ]
+        },
+        "supervisorWallMs": 1552
+      },
+      "ok": true
+    },
+    {
+      "id": "tf-reference",
+      "expected": "passed",
+      "observed": {
+        "status": "passed",
+        "outcomes": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "evidence": {
+        "supervisorExitCode": 0,
+        "studentExitCode": 0,
+        "stage": "ros_integration",
+        "timedOut": false,
+        "studentElapsedMs": 1499,
+        "diagnosticCharacters": 300,
+        "ros": {
+          "pass": true,
+          "passed": 4,
+          "total": 4,
+          "cases": [
+            {
+              "name": "TF graph world -> sensor",
+              "pass": true
+            },
+            {
+              "name": "Normalized quaternion",
+              "pass": true
+            },
+            {
+              "name": "Translation (1,2,0)",
+              "pass": true
+            },
+            {
+              "name": "Point sensor(1,0,0) -> world(1,3,0)",
+              "pass": true
+            }
+          ]
+        },
+        "supervisorWallMs": 1560
+      },
+      "ok": true
+    },
+    {
+      "id": "action-reference",
+      "expected": "passed",
+      "observed": {
+        "status": "passed",
+        "outcomes": [
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "evidence": {
+        "supervisorExitCode": 0,
+        "studentExitCode": 0,
+        "stage": "ros_integration",
+        "timedOut": false,
+        "studentElapsedMs": 1488,
+        "diagnosticCharacters": 300,
+        "ros": {
+          "pass": true,
+          "passed": 4,
+          "total": 4,
+          "cases": [
+            {
+              "name": "Action discovery",
+              "pass": true
+            },
+            {
+              "name": "Goal/result with 1 terms",
+              "pass": true
+            },
+            {
+              "name": "Goal/result with 6 terms",
+              "pass": true
+            },
+            {
+              "name": "Goal/result with 9 terms",
+              "pass": true
+            }
+          ]
+        },
+        "supervisorWallMs": 1538
+      },
+      "ok": true
+    },
+    {
+      "id": "python-wrong-answer",
+      "expected": "wrong-answer",
+      "observed": {
+        "status": "wrong-answer",
+        "outcomes": [
+          false,
+          false,
+          true
+        ],
+        "lines": 3
+      },
+      "evidence": {
+        "supervisorExitCode": 0,
+        "studentExitCode": 0,
+        "stage": "run",
+        "timedOut": false,
+        "studentElapsedMs": 217,
+        "diagnosticCharacters": 0,
+        "supervisorWallMs": 267
+      },
+      "ok": true
+    },
+    {
+      "id": "python-runtime-error",
+      "expected": "runtime-error",
+      "observed": {
+        "status": "runtime-error"
+      },
+      "evidence": {
+        "supervisorExitCode": 0,
+        "studentExitCode": 1,
+        "stage": "run",
+        "timedOut": false,
+        "studentElapsedMs": 222,
+        "diagnosticCharacters": 343,
+        "supervisorWallMs": 272
+      },
+      "ok": true
+    },
+    {
+      "id": "cpp17-compile-error",
+      "expected": "compile-error",
+      "observed": {
+        "status": "compile-error"
+      },
+      "evidence": {
+        "supervisorExitCode": 0,
+        "studentExitCode": 1,
+        "stage": "compile",
+        "timedOut": false,
+        "studentElapsedMs": 2477,
+        "diagnosticCharacters": 274,
+        "supervisorWallMs": 2528
+      },
+      "ok": true
+    },
+    {
+      "id": "service-wrong-answer",
+      "expected": "wrong-answer",
+      "observed": {
+        "status": "wrong-answer",
+        "outcomes": [
+          true,
+          false,
+          false,
+          true,
+          false
+        ]
+      },
+      "evidence": {
+        "supervisorExitCode": 0,
+        "studentExitCode": 0,
+        "stage": "ros_integration",
+        "timedOut": false,
+        "studentElapsedMs": 1537,
+        "diagnosticCharacters": 300,
+        "ros": {
+          "pass": false,
+          "passed": 2,
+          "total": 5,
+          "cases": [
+            {
+              "name": "Service discovery",
+              "pass": true
+            },
+            {
+              "name": "AddTwoInts / signed integers",
+              "pass": false
+            },
+            {
+              "name": "AddTwoInts / signed integers",
+              "pass": false
+            },
+            {
+              "name": "AddTwoInts / signed integers",
+              "pass": true
+            },
+            {
+              "name": "AddTwoInts / signed integers",
+              "pass": false
+            }
+          ]
+        },
+        "supervisorWallMs": 1594
+      },
+      "ok": true
+    }
+  ],
+  "ok": true,
+  "execution": {
+    "provider": "Vercel Sandbox",
+    "sessionId": "sbx_Qdfz3amFbYrcIvBnfVxrWn7XSOrl",
+    "commandId": "cmd_e0b889be0d12479aa3a932b8a3d6",
+    "inputOrigin": "fixed synthetic regression fixtures",
+    "collectionSha256": "357591076f5bc6e41adf70edf2ca41a8a0e7be6c78178ee86fb6586e935a26fe",
+    "batchExitCode": 0,
+    "startedAt": "2026-12-02T13:57:34.803Z",
+    "stoppedAt": "2026-12-02T13:59:31.432Z",
+    "stopReason": "requested"
+  }
+}

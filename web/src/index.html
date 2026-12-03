@@ -23,11 +23,11 @@
 <button data-page="mentors">导师联系</button>
 <button data-page="account">账户与数据</button>
 </nav>
-<div class="side-note">AI · Computer Vision · 3D · ROS 2<br>从理解原理，到独立实现与验证。<br><span>版本 4.2 · 100道自动评测任务 · 分阶段学习与证据记录</span></div>
+<div class="side-note">AI · Computer Vision · 3D · ROS 2<br>从理解原理，到独立实现与验证。<br><span>版本 4.3 · 100道自动评测任务 · 分阶段学习与证据记录</span></div>
 </aside>
 <main>
 <header>
-<div><div class="eyebrow">PERSONAL RESEARCH WORKSPACE</div><h1 id="title">学习驾驶舱</h1></div>
+<h1 id="title">学习驾驶舱</h1>
 <div class="account-head"><span id="identity">未登录 · 访客</span><button id="auth-open">登录 / 注册</button><button id="logout" hidden>退出</button></div>
 </header>
 <div id="banner" role="status" class="notice">访客可学习并保存本机记录；邮箱登录后使用云端同步。在线代码评测需要登录。</div>
@@ -35,18 +35,18 @@
 <footer>课堂核对、自述实现证据、服务端代码测试和研究迁移分别记录。读完页面不自动等于掌握；旧学习记录保留。</footer>
 </main>
 </div>
-<dialog id="auth-dialog">
+<dialog id="auth-dialog" aria-labelledby="auth-heading">
 <form id="auth-form" method="dialog" class="dialog-card">
-<div class="dialog-head"><div><div class="eyebrow">ACCOUNT</div><h2>邮箱账户</h2></div><button type="button" id="auth-close" class="icon-button">×</button></div>
+<div class="dialog-head"><h2 id="auth-heading">邮箱账户</h2><button type="button" id="auth-close" aria-label="关闭邮箱账户" class="icon-button">×</button></div>
 <label>邮箱<input id="email" type="email" autocomplete="email" required placeholder="name@example.com"></label>
 <label>密码<input id="password" type="password" autocomplete="current-password" minlength="8" placeholder="至少 8 位"></label>
 <div class="actions"><button type="submit" class="primary">登录</button><button type="button" id="register">注册账户</button><button type="button" id="reset">重置密码</button></div>
 <p id="auth-message" class="muted"></p>
 </form>
 </dialog>
-<dialog id="recovery-dialog">
+<dialog id="recovery-dialog" aria-labelledby="recovery-heading">
 <form method="dialog" class="dialog-card">
-<div class="dialog-head"><h2>设置新密码</h2><button type="button" id="recovery-close" class="icon-button">×</button></div>
+<div class="dialog-head"><h2 id="recovery-heading">设置新密码</h2><button type="button" id="recovery-close" aria-label="关闭密码重置" class="icon-button">×</button></div>
 <label>新密码<input id="new-password" type="password" minlength="8" autocomplete="new-password"></label>
 <button type="button" id="change-password" class="primary">更新密码</button><p id="recovery-message" class="muted"></p>
 </form>

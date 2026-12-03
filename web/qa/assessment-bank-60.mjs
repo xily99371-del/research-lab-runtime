@@ -1,3 +1,4 @@
+// Historical acceptance check for the former 60-task release. Use assessment-bank-100.mjs for the current site.
 // Optional browser QA; install Playwright in a disposable environment first.
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';

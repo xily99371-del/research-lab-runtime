@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import {basename} from 'node:path';
 import assert from 'node:assert/strict';
 import {spawnSync,execFileSync} from 'node:child_process';
 import {build} from 'esbuild';
@@ -7,6 +8,8 @@ import {PROBLEMS} from './src/problems.js';
 import {EXPANDED_PROBLEMS} from './src/expanded-problems.js';
 import {HOT_PROBLEMS} from './src/hot100-problems.js';
 import {ALGORITHMS,ROS} from './lib/tasks.js';
+import {TRAINING_CHAPTERS} from './src/guided/training-catalog.js';
+import {MOCK_FORMS} from './src/guided/mock-exams.js';
 import {TASK_PATHS} from './src/guided/assessment-path.js';
 import {TASK_PROGRESSIONS,TASK_META} from './src/task-progressions.js';
 
@@ -65,9 +68,32 @@ assert.ok(publicHtml.includes(releaseLabel),'Release label must reflect the curr
 await fs.writeFile('public/index.html',publicHtml,'utf8');
 await fs.copyFile('src/style.css','public/style.css');
 await fs.writeFile('public/courses.json',JSON.stringify(courses),'utf8');
-await build({entryPoints:['src/app.js'],bundle:true,outfile:'public/app.js',format:'esm',minify:true,target:'es2022',loader:{'.woff2':'file','.woff':'file','.ttf':'file'},assetNames:'fonts/[name]-[hash]'});
+const bundle={bundle:true,format:'esm',minify:true,charset:'utf8',target:'es2022'};
+const pageEntries={
+  'learning-tools':'src/learning-tools.js','course-materials':'src/course-materials.js',
+  'account-client':'src/account-client.js','math-style':'katex/dist/katex.min.css'
+};
+const assets=await build({...bundle,entryPoints:pageEntries,outdir:'public/assets',entryNames:'[name]-[hash]',
+  metafile:true,loader:{'.woff2':'file','.woff':'file','.ttf':'file'},assetNames:'fonts/[name]-[hash]'});
+const urls={};
+for (const [path,output] of Object.entries(assets.metafile.outputs)) {
+  if (!output.entryPoint) continue;
+  const name=basename(path).replace(/-[A-Z0-9]+\.(js|css)$/,'');
+  urls[name]='/assets/'+basename(path);
+}
+for (const name of Object.keys(pageEntries)) assert.ok(urls[name],'Missing built asset '+name);
+await build({...bundle,entryPoints:['src/app.js'],outfile:'public/app.js',define:{__PAGE_ASSETS__:JSON.stringify(urls)}});
 let commitSha=process.env.VERCEL_GIT_COMMIT_SHA||null;
-if(!commitSha)try{commitSha=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();}catch{}
-const release={version:pkg.version,packageVersion:pkg.version,commitSha,branch:process.env.VERCEL_GIT_COMMIT_REF||null,buildTime:new Date().toISOString(),curriculum:{units:GUIDE_LIST.length,stages:5,onlineTasks:taskIds.length,progressivePaths:TASK_PROGRESSIONS.length,algorithmTasks:ALGORITHMS.length,rosTasks:ROS.length,assessment:'all 100 online tasks mapped to prerequisite lessons; readiness is advisory and early challenge remains available'},checks:{utf8:true,readableNavigation:true,functionFiles:true,regressionTests:true,uniquePracticeTasks:true,difficultyOrderedPaths:true}};
+if (!commitSha) {
+  const gitOptions={encoding:'utf8',stdio:['ignore','pipe','ignore']};
+  try {
+    // A working-copy build may contain unpublished sources and must not claim HEAD.
+    const changes=execFileSync('git',['status','--porcelain=v1','--untracked-files=normal'],gitOptions);
+    if (!changes) commitSha=execFileSync('git',['rev-parse','HEAD'],gitOptions).trim();
+  } catch {
+    // The committed guest packager supplies its source revision even without .git.
+  }
+}
+const release={version:pkg.version,packageVersion:pkg.version,guestPreviewFormat:1,commitSha,branch:process.env.VERCEL_GIT_COMMIT_REF||null,buildTime:new Date().toISOString(),curriculum:{projectChapters:TRAINING_CHAPTERS.length,mixedExams:MOCK_FORMS.length,units:GUIDE_LIST.length,stages:5,onlineTasks:taskIds.length,progressivePaths:TASK_PROGRESSIONS.length,algorithmTasks:ALGORITHMS.length,rosTasks:ROS.length,assessment:'all 100 online tasks mapped to prerequisite lessons; readiness is advisory and early challenge remains available'},checks:{utf8:true,readableNavigation:true,functionFiles:true,regressionTests:true,uniquePracticeTasks:true,difficultyOrderedPaths:true}};
 await fs.writeFile('public/release.json',JSON.stringify(release),'utf8');
 console.log(`Built Research Lab ${pkg.version}: ${taskIds.length} tasks including 40 high-frequency interview algorithms, organized into ${TASK_PROGRESSIONS.length} difficulty-ordered, application-oriented learning paths; legacy records retained.`);

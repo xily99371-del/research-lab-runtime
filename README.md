@@ -1,4 +1,4 @@
-# Research Lab 4.2
+# Research Lab 4.3（开发版）
 
 **面向人工智能、计算机视觉、三维感知与机器人方向的科研学习与实习准备平台。**  
 **A research-learning and internship preparation platform for AI, computer vision, 3D perception, and robotics.**
@@ -18,6 +18,8 @@ Research Lab 将系统课程、数学推导、代码练习、自动评测、论�
 **在线体验：** [research-lab-learning.vercel.app](https://research-lab-learning.vercel.app)
 
 ### 学习体系
+
+学习驾驶舱提供七个可独立开练的项目单元，涵盖视觉检索、点云几何、C++ 容器、图搜索、系统并发、深度学习时序与 ROS 定位。每个单元从诊断分流到手写实现、项目口试和变式复测。限时模拟会保留编程、手算与口述记录，并按错因推荐补练。首次使用可从熟悉的项目开始。[整站目标与验收](docs/product-goal.md) · [学习路线](docs/project-learning-path.md)
 
 - **96 个课程单元**，覆盖六个方向：数学与计算机基础、机器学习、计算机视觉与三维感知、大模型与多模态、机器人系统、科研方法。
 - 每个课程单元配有讲解、数学表达、理解检查、实践任务和研究迁移内容。
@@ -70,7 +72,7 @@ python 02_multiview_geometry.py
 
 ### 自动评测
 
-- **100 道自动评测题**，支持 Python 与 C++17；另有 4 道 ROS 2 Python 节点集成任务。
+- **100 道评测题**，含 96 道支持 Python 与 C++17 的算法题和 4 道 ROS 2 Python 节点集成任务。
 - 算法题包含公开样例和随机隐藏测试；适用时提供数值容差。
 - 题目组织为 **18 条递进训练路径**，覆盖算法基础、机器学习、视觉几何、三维点云、大模型、机器人和科研评价。
 - Python 与 C++17 提交在隔离运行环境中执行；ROS 2 任务使用 ROS 2 Jazzy 环境。
@@ -104,6 +106,8 @@ npm ci
 npm test
 npm run build
 ```
+
+运行 `npm run preview` 可启动带公开样例 API 的本机访客站点。运行浏览器回归时，先用 `npx playwright install chromium` 安装 Chromium，再执行 `npm run qa`。
 
 构建脚本会运行回归测试并生成 `web/public/` 静态站点文件。Vercel 项目使用 `web` 作为 Root Directory，输出目录为 `public`。
 
@@ -143,6 +147,8 @@ It connects foundational courses, mathematical derivations, implementation exerc
 **Live website:** [research-lab-learning.vercel.app](https://research-lab-learning.vercel.app)
 
 ### Curriculum
+
+Choose a project on the dashboard to practice visual retrieval, point-cloud geometry, C++ storage, graph search, concurrent camera pipelines, time-series learning, or robot localization. Each unit includes diagnostics, independent coding, local tests, interview follow-ups, and review. Timed mixed assessments preserve answers and direct learners back to the skills that need work. [Product acceptance criteria in Chinese](docs/product-goal.md)
 
 - **96 course units** across six tracks: mathematics and computer science foundations, machine learning, computer vision and 3D perception, LLMs and multimodal learning, robotics systems, and research methodology.
 - Lessons combine explanations, mathematical expressions, comprehension checks, implementation practice, and research-oriented transfer tasks.
@@ -196,7 +202,7 @@ Selected courses link research papers to relevant implementation files, includin
 
 ### Automatic Evaluation
 
-- **100 automatic coding tasks** for Python and C++17, plus 4 ROS 2 Python node integration tasks.
+- **100 assessment tasks**, including 96 Python/C++17 algorithm tasks and 4 ROS 2 Python node integration tasks.
 - Algorithm tasks include public examples and randomized hidden tests, with numerical tolerances where appropriate.
 - Tasks are organized into **18 progressive learning paths** covering algorithms, machine learning, visual geometry, 3D point clouds, LLMs, robotics, and research evaluation.
 - Python and C++17 submissions run in isolated execution environments. ROS 2 tasks use a ROS 2 Jazzy environment.

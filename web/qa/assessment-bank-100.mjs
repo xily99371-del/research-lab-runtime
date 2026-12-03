@@ -1,66 +1,106 @@
-// Browser QA for the complete 100-task bank; run in disposable Playwright environment.
-import {chromium} from 'playwright';
+// Exercise the built guest site and its actual public sample API.
 import assert from 'node:assert/strict';
-const base=process.env.BASE_URL||'http://127.0.0.1:4173';
-const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
-const errors=[];
-try{
- const page=await browser.newPage({viewport:{width:1440,height:1000}});
- page.on('pageerror',e=>errors.push(e.message));
- await page.route('**/api/samples?task_id=*',route=>{const taskId=new URL(route.request().url()).searchParams.get('task_id');return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({task_id:taskId,samples:[{name:'公开样例 1',input:{nums:[2,7,11,15],target:9},expected:[0,1]},{name:'公开样例 2',input:{nums:[3,3],target:6},expected:[0,1]}]})});});
- const response=await page.goto(base,{waitUntil:'networkidle'});assert.equal(response.status(),200);
- await page.waitForSelector('.learn-hero');
- await page.locator('nav button[data-page="code"]').click();
- const pathFilter=page.locator('select[aria-label="递进训练路径"]');assert.equal(await pathFilter.count(),1);
- await pathFilter.selectOption({label:'图搜索与路径规划'});
- assert.equal(await page.locator('.task-list .task-item').count(),6);
- const graphOrder=await page.locator('.task-list .task-item').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('data-task')));
- assert.deepEqual(graphOrder,['connected_components','bfs','union_find','topological_sort','dijkstra','astar']);
- await page.locator('.task-item[data-task="connected_components"]').click();
- assert.ok(await page.getByText(/第 1\/6 关/).count()>0);
- assert.ok(await page.getByText(/实际应用：/).count()>0);
- await page.getByRole('button',{name:/下一关：/}).click();
- assert.equal(await page.locator('.task-item.active[data-task="bfs"]').count(),1);
- await pathFilter.selectOption({label:'全部'});
- const items=page.locator('.task-list .task-item');
- assert.equal(await items.count(),100);
- assert.equal(await page.locator('.task-item[data-task="jump_game"]').count(),1);
- assert.equal(await page.locator('.task-item[data-task="longest_increasing_subsequence"]').count(),0);
- const categories=new Set(),levels=new Set(),samples=[];
- for(let i=0;i<100;i++){
-  const item=items.nth(i),id=await item.getAttribute('data-task');
-  categories.add((await item.locator('small').first().innerText()).split(' · ')[0]);
-  levels.add((await item.locator('small').first().innerText()).split(' · ')[1]);
-  await item.click();
-  const panel=page.locator('.assessment-readiness');
-  assert.ok(await panel.locator('.assessment-path-row').count()>0,'missing course mapping: '+id);
-  assert.equal(await page.locator('.sample-panel').count(),1,'missing structured public samples: '+id);
-  await page.locator('.sample-io').first().waitFor({state:'visible',timeout:5000});
-  assert.ok(await page.locator('.sample-io').count()>=2,'missing input/expected output pair: '+id);
-  assert.equal(await page.getByRole('button',{name:'运行公开样例'}).count(),1,'missing sample-run action: '+id);
-  assert.equal(await page.getByRole('button',{name:/提交完整测试集|等待前置关卡/}).count(),1,'missing full-submit action: '+id);
-  assert.equal(await panel.getByRole('button',{name:/提前挑战|开始自动评测/}).count(),1,'missing challenge action: '+id);
-  const languages=await page.locator('#code-language option').allTextContents();
-  if(!id.startsWith('ros_'))assert.ok(languages.some(x=>x.includes('Python'))&&languages.some(x=>x.includes('C++')),'missing language support: '+id);
-  if(i<12)samples.push({id,courses:await panel.locator('.assessment-path-row').count()});
- }
- assert.ok(categories.size>=7);
- assert.ok(['入门','基础','进阶','综合挑战'].every(x=>levels.has(x)),'four difficulty levels must appear');
- const levelFilter=page.locator('select[aria-label="原始难度标签"]');assert.equal(await levelFilter.count(),1);
- await levelFilter.selectOption('综合挑战');assert.ok(await page.locator('.task-list .task-item').count()>0);
- await levelFilter.selectOption('全部');
- await page.setViewportSize({width:390,height:844});
- assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390);
- await page.locator('nav button[data-page="courses"]').click();
- assert.equal(await page.locator('.learn-course-list .course-item').count(),96);
- assert.equal(await page.getByText('课程实践任务（96）').count(),0,'duplicate practice catalogue should be removed');
- await page.locator('.course-item[data-unit="u2"]').click();await page.locator('[data-stage="2"]').click();
- assert.match(await page.locator('#toast').innerText(),/先在讲解阶段/,'guided practice must remain locked until the worked check passes');
- await page.locator('[data-stage="1"]').click();await page.locator('input[aria-label="课堂核对答案"]').fill('3');await page.getByRole('button',{name:'核对答案'}).click();await page.locator('[data-stage="2"]').click();
- assert.ok(await page.locator('.learn-links .assessment-path-card').count()>0);
- await page.locator('.course-item[data-unit="u3"]').click();await page.locator('[data-stage="1"]').click();await page.locator('input[aria-label="课堂核对答案"]').fill('3');await page.getByRole('button',{name:'核对答案'}).click();await page.locator('[data-stage="2"]').click();
- assert.ok(await page.getByText(/图搜索：从图表示到可验证的最短路/).count()>0);
- assert.ok(await page.getByText(/第 5 步｜A\*/).count()>0);
- assert.deepEqual(errors,[]);
- console.log(JSON.stringify({base,totalTasks:100,progressivePaths:18,categoryCount:categories.size,difficultyLevels:[...levels],courseMappings:'100/100',sample:samples,mobileWidth:390,courses:96,browserErrors:errors}));
-}finally{await browser.close();}
+import {chromium} from 'playwright';
+import {publicSuite} from '../lib/tasks.js';
+
+const base = process.env.BASE_URL || 'http://127.0.0.1:4173';
+const browser = await chromium.launch({headless:true,channel:process.env.PLAYWRIGHT_CHANNEL});
+try {
+  const page = await browser.newPage({viewport:{width:1440,height:1000}});
+  const errors = [];
+  page.on('pageerror',error=>errors.push(error.message));
+  const response = await page.goto(base);
+  assert.equal(response.status(),200);
+  await page.locator('.learn-hero').waitFor();
+  await page.locator('nav [data-page="code"]').click();
+  const picker = page.getByLabel('选择评测题',{exact:true});
+  const path = page.getByLabel('递进训练路径');
+  await path.waitFor();
+  assert.equal(await path.locator('option').count(),19);
+  await path.selectOption({label:'图搜索与路径规划'});
+  const values = ()=>picker.locator('option').evaluateAll(options=>options.map(o=>o.value));
+  assert.deepEqual(await values(),['connected_components','bfs','union_find','topological_sort','dijkstra','astar']);
+  await picker.selectOption('connected_components');
+  assert.ok(await page.getByText(/第 1\/6 关/).count()>0);
+  assert.ok(await page.getByText(/实际应用：/).count()>0);
+  await page.getByRole('button',{name:/下一关：/}).click();
+  assert.equal(await picker.inputValue(),'bfs');
+  await path.selectOption('全部');
+
+  const ids = await values();
+  assert.equal(ids.length,100);
+  assert.equal(new Set(ids).size,100);
+  assert.ok(ids.includes('jump_game') && !ids.includes('longest_increasing_subsequence'));
+  const categories = new Set(), levels = new Set(), ros = [];
+  for (const id of ids) {
+    await picker.selectOption(id);
+    const [category,level] = (await page.locator('.task-header-title .pill').innerText()).split(' · ');
+    categories.add(category);
+    levels.add(level);
+    const readiness = page.locator('details.assessment-readiness');
+    await readiness.locator('summary').click();
+    assert.ok(await readiness.locator('.assessment-path-row').count()>0,id);
+    assert.ok(await readiness.getByRole('button',{name:/提前挑战|开始评测/}).isVisible(),id);
+    const sample = page.locator('details.sample-panel');
+    await sample.locator('summary').click();
+    const run = page.getByRole('button',{name:'运行公开样例',exact:true});
+    const langs = await page.locator('#code-language option').evaluateAll(options=>options.map(o=>o.value));
+    assert.equal(await page.getByRole('button',{name:/提交完整测试集|等待前置关卡/}).count(),1,id);
+    if (id.startsWith('ros_')) {
+      ros.push(id);
+      assert.deepEqual(langs,['ros2_python']);
+      assert.ok(await run.isDisabled(),id);
+      assert.match(await sample.innerText(),/ROS 2.*完整评测/);
+      assert.equal(await sample.locator('.sample-case').count(),0);
+      continue;
+    }
+    assert.deepEqual(langs.sort(),['cpp','python'],id);
+    assert.ok(await run.isEnabled(),id);
+    const http = await page.request.get(new URL('/api/samples?task_id='+encodeURIComponent(id),base).href);
+    assert.equal(http.status(),200,id);
+    const actual = await http.json();
+    const expected = publicSuite(id).map(({name,input,expected})=>({name,input,expected}));
+    assert.ok(expected.length>0,id);
+    assert.equal(actual.task_id,id);
+    // Compare the wire representation: JSON serializes -0 in numeric fixtures as 0.
+    assert.deepEqual(actual.samples,JSON.parse(JSON.stringify(expected)),id);
+    await sample.locator('.sample-case').first().waitFor();
+    const displayed = await sample.locator('.sample-case').evaluateAll(cases=>cases.map(item=>{
+      const [input,expected] = [...item.querySelectorAll('.sample-io pre')].map(node=>JSON.parse(node.textContent));
+      return {name:item.querySelector('strong').textContent,input,expected};
+    }));
+    assert.deepEqual(displayed,actual.samples,id);
+  }
+  assert.deepEqual(ros.sort(),['ros_action','ros_service','ros_tf','ros_topic']);
+  assert.ok(categories.size>=7);
+  assert.ok(['入门','基础','进阶','综合挑战'].every(level=>levels.has(level)));
+  const difficulty = page.getByLabel('原始难度标签');
+  await difficulty.selectOption('综合挑战');
+  const challengeIds = await values();
+  assert.ok(challengeIds.length>0 && challengeIds.length<100);
+  await difficulty.selectOption('全部');
+  await page.locator('#code-search').fill('QA no matching task 67531');
+  assert.equal((await values()).length,0);
+  await page.getByRole('button',{name:'清除筛选',exact:true}).click();
+  assert.equal((await values()).length,100);
+  await page.setViewportSize({width:390,height:844});
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390);
+  await page.locator('nav [data-page="courses"]').click();
+  await page.locator('.learn-course-list .course-item').first().waitFor();
+  assert.equal(await page.locator('.learn-course-list .course-item').count(),96);
+  for (const id of ['u2','u3']) {
+    await page.locator('.course-item[data-unit="'+id+'"]').click();
+    await page.locator('[data-stage="2"]').click();
+    assert.match(await page.locator('#toast').innerText(),/先在讲解阶段/);
+    await page.locator('[data-stage="1"]').click();
+    const worked = page.locator('[data-check="worked"]');
+    await worked.locator('input').fill('3');
+    await worked.getByRole('button',{name:'核对答案',exact:true}).click();
+    await page.locator('[data-stage="2"]').click();
+    assert.ok(await page.locator('.learn-links .assessment-path-card').count()>0,id);
+  }
+  assert.ok(await page.getByText(/图搜索：从图表示到可验证的最短路/).count()>0);
+  assert.ok(await page.getByText(/第 5 步｜A\*/).count()>0);
+  assert.deepEqual(errors,[]);
+  console.log(JSON.stringify({tasks:ids.length,algorithmSampleLists:ids.length-ros.length,rosTasks:ros.length,paths:18,courses:96,mobileWidth:390}));
+} finally {await browser.close();}

@@ -1,0 +1,15 @@
+.mock-entry,.mock-clock,.mock-settings,.mock-actions {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mock-entry {justify-content:space-between;margin:14px 0;padding:16px 20px;background:white;border:1px solid var(--line);border-radius:12px}
+.mock-entry h3,.mock-entry p {margin:0}
+.mock-entry p {margin-top:4px;color:#445d6e;font-size:14px}
+.mock-session {max-width:850px;min-width:0;border:1px solid var(--line);border-radius:14px;background:white;padding:clamp(16px,4vw,32px);overflow-wrap:anywhere}
+.mock-session h3 {font-size:18px;margin:26px 0 10px}
+.mock-session p,.mock-session .learn-field {font-size:15px;line-height:1.75}
+.mock-session .learn-field {margin:16px 0}
+.mock-actions:empty {display:none}
+.mock-clock {justify-content:space-between;background:#edf6f4;padding:9px 14px;border-radius:8px;color:#1d5450}
+.mock-code,.mock-editor {width:100%;overflow:auto;background:#162e40;color:#e6f0f5;padding:12px;border-radius:8px;font:13px/1.65 ui-monospace,monospace}
+.mock-session textarea {min-height:90px}
+.mock-session .mock-editor {min-height:175px;background:#162e40;color:#e6f0f5}
+.mock-history {display:grid;gap:8px}
+.mock-session .learn-details {margin:10px 0}

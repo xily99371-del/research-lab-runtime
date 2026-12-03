@@ -1,0 +1,20 @@
+{
+  "gitCommit": "ac36a46dd180c59e0db0bb4ef20bf8cb56a8828a",
+  "gitUrl": "https://github.com/xily99371-del/research-lab-runtime/commit/ac36a46dd180c59e0db0bb4ef20bf8cb56a8828a",
+  "verificationDeployment": "dpl_EUtSDFHDfvo4kcc1geWVSGPxfQAY",
+  "mode": "--verify-only",
+  "sessionId": "sbx_TES2O8vxneRhB6FazHCvDDtUNo2n",
+  "networkPolicy": "deny-all",
+  "cleanWorkspace": true,
+  "packageLockSha256": "c1aef3281979f2a749ff11a542cf385a8d804a3c1fe72559438d2b19c67ff404",
+  "packages": 601,
+  "trustedFiles": {
+    "rl-supervisor.py": "1d9be8c51feb3dd3f00d0b31c7277092e8d9133cbcf0daa28747990a78079e34",
+    "trusted/dds.xml": "b8f1293897b52e550c83eb0bb5740edf629b77df52f1df0e5b4c82d47366e64e",
+    "trusted/ros_probe.py": "7077f1f2b09a20902cc0180b9b9f957d091b0d7d60912e7824ccd25c46bba9b0"
+  },
+  "snapshotId": null,
+  "sessionStatus": "stopped",
+  "stopReason": "requested",
+  "region": "iad1"
+}

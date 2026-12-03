@@ -1,0 +1,115 @@
+{
+  "date": "2026-12-02",
+  "build": "Local working tree, release.commitSha is null",
+  "database": "Loopback PostgreSQL 17.12 with pgcrypto and all six migrations, GoTrue 2.199.0 and PostgREST 16.6",
+  "historyFixture": "Synthetic rows seeded directly in a disposable database to exercise historical formats and matching timestamps",
+  "historyBrowserCommand": "node supabase/tests/browser-grade-history.mjs",
+  "historyBrowserResult": {
+    "release": "4.3.0",
+    "chrome": "158.0.8127.89",
+    "localOnly": true,
+    "ownRows": 87,
+    "foreignRows": 4,
+    "pageSize": 20,
+    "distinctVisited": 87,
+    "tiedPageBoundaries": 4,
+    "oldestPageOpened": true,
+    "filters": [
+      "task",
+      "status",
+      "status+task",
+      "empty"
+    ],
+    "listAndDetailRetried": true,
+    "taskLinksToFilteredHistory": true,
+    "runningWithoutReport": true,
+    "freshAccountSessionReadOldReport": true,
+    "phoneLayout": {
+      "viewport": 390,
+      "content": 390
+    },
+    "summariesExcludeReportAndSource": true,
+    "exactDetailRead": true,
+    "originalSubmissionTimestamp": true,
+    "separateAuthenticatedContexts": true
+  },
+  "signedGradingCommand": "RL_TEST_RUNNER_MODE=local node supabase/tests/browser-graded-flow.mjs",
+  "signedGradingResult": {
+    "release": "4.3.0",
+    "commit": null,
+    "chrome": "158.0.8127.89",
+    "scope": "full",
+    "execution": "local fixture (native fixed Python, simulated C++/ROS)",
+    "results": [
+      {
+        "fixture": "python",
+        "mode": "sample",
+        "status": "passed",
+        "passed": 2,
+        "total": 2
+      },
+      {
+        "fixture": "wrong",
+        "mode": "submit",
+        "status": "failed",
+        "passed": 8,
+        "total": 17
+      },
+      {
+        "fixture": "python",
+        "mode": "submit",
+        "status": "passed",
+        "passed": 17,
+        "total": 17
+      },
+      {
+        "fixture": "cpp",
+        "mode": "submit",
+        "status": "passed",
+        "passed": 15,
+        "total": 15
+      },
+      {
+        "fixture": "rotation",
+        "mode": "submit",
+        "status": "passed",
+        "passed": 17,
+        "total": 17
+      },
+      {
+        "fixture": "topic",
+        "mode": "submit",
+        "status": "passed",
+        "passed": 5,
+        "total": 5
+      },
+      {
+        "fixture": "service",
+        "mode": "submit",
+        "status": "passed",
+        "passed": 5,
+        "total": 5
+      },
+      {
+        "fixture": "action",
+        "mode": "submit",
+        "status": "passed",
+        "passed": 4,
+        "total": 4
+      },
+      {
+        "fixture": "tf",
+        "mode": "submit",
+        "status": "passed",
+        "passed": 4,
+        "total": 4
+      }
+    ],
+    "confirmedStops": 9,
+    "rejectedBeforeRun": true,
+    "storedReports": 8,
+    "newContextAndRefresh": true,
+    "crossAccountIsolation": true,
+    "matchingSubmissionRefreshesFilter": true
+  }
+}

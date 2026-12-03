@@ -127,8 +127,13 @@ export function randomInputAdvanced(id){
  default:throw new Error('No random generator for '+id);
  }
 }
+export function expandedFixedInputs(id,limit){
+ const inputs=baseCases[id];
+ if(!Array.isArray(inputs))throw new Error('No expanded test suite '+id);
+ return inputs.slice(0,limit);
+}
 export function expandedSuite(id){
- const base=baseCases[id];if(!base)throw new Error('No expanded test suite '+id);
+ const base=expandedFixedInputs(id);
  return [...base.map((input,i)=>({input,public:i<2,expected:referenceAdvanced(id,input)})),
  ...Array.from({length:16},()=>{const input=randomInputAdvanced(id);return {input,public:false,expected:referenceAdvanced(id,input)};})];
 }
